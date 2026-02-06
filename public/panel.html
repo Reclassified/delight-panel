@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delight Panel — Control Panel</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <h1>💝 Control Panel</h1>
+    <div class="user-info">
+      <a href="/wall.html" class="btn btn-secondary btn-small">Preview Wall</a>
+      <span id="displayName"></span>
+      <button class="btn btn-secondary btn-small" id="logoutBtn">Logout</button>
+    </div>
+  </div>
+
+  <div class="panel-container">
+    <!-- Stats -->
+    <div class="panel-stats" id="statsContainer">
+      <div class="stat-card">
+        <div class="stat-number" id="statTotal">0</div>
+        <div class="stat-label">Total Cards</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="statHidden">0</div>
+        <div class="stat-label">Hidden</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="statRevealed">0</div>
+        <div class="stat-label">Revealed</div>
+      </div>
+      <div class="stat-card" style="cursor:pointer;" id="resetAllBtn" title="Click to re-hide all cards">
+        <div class="stat-number">🔄</div>
+        <div class="stat-label">Reset All</div>
+      </div>
+    </div>
+
+    <!-- Add Card Section -->
+    <div class="panel-section">
+      <h3>Add New Surprise</h3>
+
+      <!-- Type selector -->
+      <div class="card-type-selector">
+        <button class="card-type-btn active" data-type="note">
+          <span class="type-emoji">💌</span>
+          Note
+        </button>
+        <button class="card-type-btn" data-type="photo">
+          <span class="type-emoji">📸</span>
+          Photo
+        </button>
+        <button class="card-type-btn" data-type="animation">
+          <span class="type-emoji">✨</span>
+          Animation
+        </button>
+      </div>
+
+      <form id="addCardForm">
+        <div class="form-group">
+          <label>Card Title (shown on the front)</label>
+          <input type="text" id="cardTitle" placeholder="Open me!" value="Open me!">
+        </div>
+
+        <!-- Emoji picker -->
+        <div class="form-group">
+          <label>Card Emoji</label>
+          <div class="emoji-grid" id="emojiPicker">
+            <span class="emoji-option selected" data-emoji="💖">💖</span>
+            <span class="emoji-option" data-emoji="💝">💝</span>
+            <span class="emoji-option" data-emoji="💕">💕</span>
+            <span class="emoji-option" data-emoji="🩷">🩷</span>
+            <span class="emoji-option" data-emoji="💌">💌</span>
+            <span class="emoji-option" data-emoji="🌸">🌸</span>
+            <span class="emoji-option" data-emoji="🦋">🦋</span>
+            <span class="emoji-option" data-emoji="✨">✨</span>
+            <span class="emoji-option" data-emoji="🎁">🎁</span>
+            <span class="emoji-option" data-emoji="🧸">🧸</span>
+            <span class="emoji-option" data-emoji="🌈">🌈</span>
+            <span class="emoji-option" data-emoji="🍰">🍰</span>
+            <span class="emoji-option" data-emoji="💫">💫</span>
+            <span class="emoji-option" data-emoji="🥰">🥰</span>
+            <span class="emoji-option" data-emoji="😘">😘</span>
+            <span class="emoji-option" data-emoji="🫶">🫶</span>
+          </div>
+        </div>
+
+        <!-- Note content -->
+        <div class="form-group" id="noteField">
+          <label>Your Message</label>
+          <textarea id="cardContent" placeholder="Write something sweet..."></textarea>
+        </div>
+
+        <!-- Photo upload -->
+        <div class="form-group" id="photoField" style="display:none;">
+          <label>Upload Photo</label>
+          <div class="upload-area" id="uploadArea">
+            <div class="upload-icon">📸</div>
+            <div class="upload-text">Click to upload a photo</div>
+            <input type="file" id="photoInput" accept="image/*">
+            <img class="upload-preview" id="uploadPreview" style="display:none;">
+          </div>
+        </div>
+
+        <!-- Animation content -->
+        <div class="form-group" id="animField" style="display:none;">
+          <label>Animation Text (shown with floating emojis)</label>
+          <textarea id="animContent" placeholder="I love you more every day..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+          Add Surprise 💖
+        </button>
+      </form>
+    </div>
+
+    <!-- Existing Cards -->
+    <div class="panel-section">
+      <h3>Your Surprises</h3>
+      <div id="cardList" class="card-list">
+        <div class="loading"><div class="spinner"></div></div>
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <div class="panel-section">
+      <h3>Settings</h3>
+
+      <div style="margin-bottom: 24px;">
+        <h4 style="font-size:15px; color:var(--text); margin-bottom:12px;">Change Your Password</h4>
+        <form id="changeMyPasswordForm" style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end;">
+          <div class="form-group" style="flex:1; min-width:180px; margin-bottom:0;">
+            <label>Current Password</label>
+            <input type="password" id="myCurrentPass" required>
+          </div>
+          <div class="form-group" style="flex:1; min-width:180px; margin-bottom:0;">
+            <label>New Password</label>
+            <input type="password" id="myNewPass" required minlength="6">
+          </div>
+          <button type="submit" class="btn btn-secondary btn-small" style="height:46px;">Update</button>
+        </form>
+        <p class="error-msg" id="myPassMsg" style="margin-top:8px;"></p>
+      </div>
+
+      <div>
+        <h4 style="font-size:15px; color:var(--text); margin-bottom:12px;">Change Her Password</h4>
+        <form id="changeHerPasswordForm" style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end;">
+          <div class="form-group" style="flex:1; min-width:180px; margin-bottom:0;">
+            <label>Account</label>
+            <select id="herUserId"></select>
+          </div>
+          <div class="form-group" style="flex:1; min-width:180px; margin-bottom:0;">
+            <label>New Password</label>
+            <input type="password" id="herNewPass" required minlength="6">
+          </div>
+          <button type="submit" class="btn btn-secondary btn-small" style="height:46px;">Update</button>
+        </form>
+        <p class="error-msg" id="herPassMsg" style="margin-top:8px;"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Modal -->
+  <div class="modal-overlay" id="editModal">
+    <div class="modal">
+      <h3>Edit Surprise</h3>
+      <form id="editCardForm">
+        <input type="hidden" id="editCardId">
+        <div class="form-group">
+          <label>Card Title</label>
+          <input type="text" id="editTitle">
+        </div>
+        <div class="form-group">
+          <label>Emoji</label>
+          <input type="text" id="editEmoji" maxlength="4">
+        </div>
+        <div class="form-group">
+          <label>Content</label>
+          <textarea id="editContent"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelEdit">Cancel</button>
+          <button type="submit" class="btn btn-primary" style="width:auto;">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/panel.js"></script>
+</body>
+</html>

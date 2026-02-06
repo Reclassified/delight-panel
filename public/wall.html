@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delight Panel — Surprises</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <div class="topbar">
+    <h1>💝 Delight Panel</h1>
+    <div class="user-info">
+      <span id="displayName"></span>
+      <button class="btn btn-secondary btn-small" id="logoutBtn">Logout</button>
+    </div>
+  </div>
+
+  <div class="wall-container">
+    <div class="wall-header">
+      <h2>Your Surprise Wall</h2>
+      <p>Tap a card to reveal what's inside ✨</p>
+    </div>
+
+    <div id="cardsContainer" class="cards-grid">
+      <div class="loading"><div class="spinner"></div></div>
+    </div>
+  </div>
+
+  <script src="/js/wall.js"></script>
+</body>
+</html>
