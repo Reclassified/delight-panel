@@ -16,7 +16,7 @@ A cute surprise wall app for couples. One person sets up surprise cards from a c
 ## Quick Start
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/delight-panel.git
+git clone https://github.com/Reclassified/delight-panel.git
 cd delight-panel
 npm install
 npm start
